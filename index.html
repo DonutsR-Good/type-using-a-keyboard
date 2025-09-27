@@ -29,33 +29,133 @@
         #hmmm.show {
             opacity: 1;
         }
+
+        @keyframes wave {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(20deg);
+            }
+
+            50% {
+                transform: rotate(-20deg);
+            }
+
+            75% {
+                transform: rotate(20deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .waving-hand {
+            animation: wave 1s ease-in-out infinite;
+            font-size: 100px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 9999;
+            transform-origin: bottom center;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(-48%, -52%) rotate(2deg);
+            }
+
+            50% {
+                transform: translate(-52%, -48%) rotate(-2deg);
+            }
+
+            75% {
+                transform: translate(-50%, -50%) rotate(1deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+        }
+
+        .boom-effect {
+            font-size: 600px;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            animation: shake 0.5s ease-in-out 4;
+        }
     </style>
 </head>
 
 <body>
     <div>
-
         <div>
             <font size=6 face="Comic sans MS">TYPE USING A KEYBOARD😲⌨️</font>
         </div>
         <div>
             <textarea autofocus id="howtotype" name="howtotype" rows="4" cols="50"
                 placeholder="type to begin"></textarea>
-            <div id="hmmm"> 🤔
-            </div>
+            <div id="hmmm"> 🤔 </div>
+
             <script>
                 const hmmm = document.getElementById("hmmm");
                 const howtotype = document.getElementById("howtotype");
+                let hiTriggered = false;
+                let boomTriggered = false;
+
+
+
                 howtotype.addEventListener("input", () => {
-                    if (howtotype.value.includes("hmmm")) {
+                    let typed = howtotype.value;
+
+                    howtotype.value = typed.toLowerCase();
+
+                    // hmmm effect
+                    if (typed.includes("hmmm")) {
                         hmmm.classList.add("show");
                         setTimeout(() => hmmm.classList.remove("show"), 300);
                     }
-                })
+
+                    // hi effect
+                    if (typed.includes("hi") && !hiTriggered) {
+                        hiTriggered = true;
+                        const hand = document.createElement("div");
+                        hand.textContent = "👋";
+                        hand.classList.add("waving-hand");
+                        document.body.appendChild(hand);
+                        setTimeout(() => {
+                            hand.remove();
+                            hiTriggered = false;
+                        }, 2000);
+                    }
+
+                    // boom effect
+                    if (typed.includes("boom") && !boomTriggered) {
+                        boomTriggered = true;
+                        const boom = document.createElement("div");
+                        boom.textContent = "💥";
+                        boom.classList.add("boom-effect");
+                        document.body.appendChild(boom);
+                        setTimeout(() => {
+                            boom.remove();
+                            boomTriggered = false;
+                        }, 2000);
+                    }
+                });
+
                 howtotype.addEventListener("blur", () => howtotype.focus());
             </script>
         </div>
-
     </div>
 </body>
 
