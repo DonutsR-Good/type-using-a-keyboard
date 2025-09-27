@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Type Using A KeyBoard👍</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #hmmm {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, .85);
+            color: #fff;
+            font-size: 3em;
+            opacity: 0;
+            transition: opacity .5s;
+        }
+
+        #hmmm.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+
+        <div>
+            <font size=6 face="Comic sans MS">TYPE USING A KEYBOARD😲⌨️</font>
+        </div>
+        <div>
+            <textarea autofocus id="howtotype" name="howtotype" rows="4" cols="50"
+                placeholder="type to begin"></textarea>
+            <div id="hmmm"> 🤔
+            </div>
+            <script>
+                const hmmm = document.getElementById("hmmm");
+                const howtotype = document.getElementById("howtotype");
+                howtotype.addEventListener("input", () => {
+                    if (howtotype.value.includes("hmmm")) {
+                        hmmm.classList.add("show");
+                        setTimeout(() => hmmm.classList.remove("show"), 300);
+                    }
+                })
+                howtotype.addEventListener("blur", () => howtotype.focus());
+            </script>
+        </div>
+
+    </div>
+</body>
+
+</html>
